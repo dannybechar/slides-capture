@@ -47,9 +47,9 @@ with `--headless`.
 
 ## How it decides the deck is over
 
-After each right-arrow press it compares the new screenshot to the previous
-one; if they're identical, the arrow key had no effect, so it assumes it's
-on the last slide and stops (discarding that final duplicate capture).
+After each click it compares the new screenshot to the previous one; if
+they're identical, the click had no effect, so it assumes it's on the last
+slide and stops (discarding that final duplicate capture).
 
 **Caveat:** if the deck genuinely has two visually identical slides back to
 back, this will stop one slide early. Pass `--max-slides <actual count>` to
@@ -57,6 +57,6 @@ override and force it to keep going.
 
 ## Requirements for the published link
 
-This only works against the standard "Publish to web" viewer (the one with
-left/right arrow navigation and keyboard support) — not a custom embed with
-its own UI.
+This only works against the standard "Publish to web" viewer (the one that
+advances to the next slide when you click the slide area) — not a custom
+embed with its own UI.
