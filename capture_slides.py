@@ -41,7 +41,9 @@ def capture(url: str, out_pdf: Path, workdir: Path, delay: float, headless: bool
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=headless)
         page = browser.new_page(viewport={"width": 1920, "height": 1080})
-        page.goto(url, wait_until="load")
+        # some decks keep background network activity going forever, so "load"
+        # can time out even though the content has already rendered
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
         page.wait_for_timeout(int(delay * 1000))
 
         if not headless:
